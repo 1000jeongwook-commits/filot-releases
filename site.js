@@ -46,24 +46,21 @@
   });
   paint();
 
-  // 최신 버전(설치 파일 저장소의 최신 릴리스). 못 읽으면 표시하지 않는다.
-  fetch("https://api.github.com/repos/1000jeongwook-commits/filot-releases/releases/latest")
+  // 설치 파일은 사이트의 download/ 폴더에 함께 올린다(version.json에 버전과 날짜).
+  // 아직 올리지 않았으면 단추를 막고 알린다(없는 파일로 보내지 않는다).
+  fetch("download/version.json")
     .then((r) => (r.ok ? r.json() : Promise.reject()))
-    .then((rel) => {
-      // 최신 릴리스에 설치 파일이 아직 없으면 단추를 막고 알린다(없는 파일로 보내지 않는다)
-      const names = new Set(rel.assets.map((a) => a.name));
-      let ready = true;
-      document.querySelectorAll("a[data-dl]").forEach((a) => {
-        if (names.has(a.pathname.split("/").pop())) return;
-        ready = false;
-        a.removeAttribute("href");
-        a.setAttribute("aria-disabled", "true");
-      });
-      if (!ready) return document.querySelectorAll(".soon").forEach((el) => (el.hidden = false));
-      const d = new Date(rel.published_at);
-      document.querySelectorAll("[data-version]").forEach((el) => (el.textContent = rel.tag_name.replace(/^v/, "")));
+    .then((v) => {
+      const d = new Date(v.date);
+      document.querySelectorAll("[data-version]").forEach((el) => (el.textContent = v.version));
       document.querySelectorAll("[data-date]").forEach((el) => (el.textContent = `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`));
       document.querySelectorAll(".ver").forEach((el) => (el.hidden = false));
     })
-    .catch(() => {});
+    .catch(() => {
+      document.querySelectorAll("a[data-dl]").forEach((a) => {
+        a.removeAttribute("href");
+        a.setAttribute("aria-disabled", "true");
+      });
+      document.querySelectorAll(".soon").forEach((el) => (el.hidden = false));
+    });
 })();
