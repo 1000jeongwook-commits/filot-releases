@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>파일럿</title>
+  <link rel="stylesheet" href="dial.css" />
+</head>
+<body>
+  <div id="disc" class="disc" aria-hidden="true" hidden></div>
+  <main id="dial" class="dial" role="menu" aria-label="파일럿 작업 다이얼" hidden>
+    <div id="lens" class="lens" aria-hidden="true"></div>
+    <ol id="items" class="items"></ol>
+    <svg class="progress" aria-hidden="true">
+      <circle id="track" class="track" />
+      <circle id="bar" class="bar" />
+    </svg>
+    <div id="center" class="center" aria-live="polite">
+      <svg id="kind" class="glyph" viewBox="0 0 24 24" aria-hidden="true"></svg>
+      <strong id="summary"></strong>
+      <span id="status"></span>
+    </div>
+  </main>
+  <div id="notice" class="notice" role="status" hidden>
+    <svg id="notice-icon" class="glyph" viewBox="0 0 24 24" aria-hidden="true"></svg>
+    <strong id="notice-title"></strong>
+    <p id="notice-body"></p>
+  </div>
+  <script src="../dial-demo.js"></script><script src="icons.js"></script>
+  <script src="dial.js"></script>
+</body>
+</html>

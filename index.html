@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>파일럿 - Mac과 Windows용 파일 관리 앱</title>
+  <meta name="description" content="안 쓰는 파일을 찾아 휴지통으로 보내고, 파일을 끌어다 놓아 형식을 바꾸는 파일 관리 앱이에요. Mac과 Windows에서 쓸 수 있어요." />
+  <meta property="og:title" content="파일럿" />
+  <meta property="og:description" content="쌓인 파일은 비우고, 형식은 끌어서 바꿔요. Mac과 Windows용 파일 관리 앱." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="img/favicon.png" />
+  <link rel="stylesheet" href="fonts/pretendard.css" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#" aria-label="파일럿 홈">
+        <img src="img/icon.png" width="28" height="28" alt="" />
+        <span>파일럿</span>
+      </a>
+      <nav class="menu" aria-label="주요 메뉴">
+        <a href="#clean">정리</a>
+        <a href="#convert">변환</a>
+        <a href="#preview">미리보기</a>
+        <a href="#faq">자주 묻는 질문</a>
+      </nav>
+      <a class="btn small primary" href="#download">다운로드</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <h1>쌓인 파일은 비우고,<br />형식은 끌어서 바꿔요</h1>
+        <p class="lead">파일럿은 Mac과 Windows에서 쓰는 파일 관리 앱이에요. 중복 파일과 오래된 파일을 찾아 휴지통으로 보내고, 파일을 끌어다 놓으면 형식을 바꿔 줘요.</p>
+        <div class="cta">
+          <a class="btn primary" data-dl="mac" href="https://github.com/1000jeongwook-commits/filot-releases/releases/latest/download/Filot_mac_arm64.dmg">Mac용 다운로드</a>
+          <a class="btn" data-dl="win" href="https://github.com/1000jeongwook-commits/filot-releases/releases/latest/download/Filot_windows_x64_setup.exe">Windows용 다운로드</a>
+        </div>
+        <p class="fine">macOS 11 이상(Apple Silicon) · Windows 10, 11(64비트)<span class="ver" hidden> · 버전 <span data-version></span></span></p>
+        <p class="fine soon" hidden>설치 파일은 아직 준비 중이에요.</p>
+      </div>
+
+      <figure class="stage">
+        <div class="dial-box">
+          <i class="dial-glass" aria-hidden="true"></i>
+          <iframe class="dial-frame" src="dial/index.html" title="파일럿 다이얼 체험. 이미지 3개를 골랐을 때 뜨는 여덟 가지 기능" loading="lazy"></iframe>
+        </div>
+        <figcaption>
+          <span class="keys"><kbd>파일 끌기</kbd><span aria-hidden="true">+</span><kbd>Shift</kbd></span>
+          앱에서 뜨는 다이얼 그대로예요. 칸을 눌러 보세요.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="clean" class="section wrap">
+      <div class="head">
+        <div>
+          <h2>지울 파일은 파일럿이 찾아요</h2>
+          <p>폴더를 고르면 그 안에서 지워도 되는 파일을 네 가지로 추려서 보여 줘요. 뭘 지울지는 직접 골라요.</p>
+        </div>
+        <div class="seg" role="group" aria-label="화면을 볼 운영체제">
+          <button type="button" data-os-pick="mac" aria-pressed="true">Mac</button>
+          <button type="button" data-os-pick="win" aria-pressed="false">Windows</button>
+        </div>
+      </div>
+
+      <div class="window">
+        <img id="shot" src="img/mac-duplicates.webp" width="2240" height="1440" alt="파일럿의 중복 파일 화면. 내용이 같은 파일이 묶음으로 나오고, 남길 파일 하나를 뺀 나머지가 선택되어 있다." />
+      </div>
+
+      <div class="views" role="tablist" aria-label="정리 화면">
+        <button type="button" role="tab" aria-selected="true" aria-controls="shot" data-view="duplicates" data-alt="파일럿의 중복 파일 화면. 내용이 같은 파일이 묶음으로 나오고, 남길 파일 하나를 뺀 나머지가 선택되어 있다.">
+          <strong>중복 파일</strong>
+          <span>이름이 달라도 내용이 같으면 찾아내요. 하나만 남기고 나머지를 한 번에 고를 수 있어요.</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="shot" tabindex="-1" data-view="old" data-alt="파일럿의 오래된 파일 화면. 1년 넘게 손대지 않은 파일이 크기와 함께 목록으로 나온다.">
+          <strong>오래된 파일</strong>
+          <span>6개월, 1년, 2년, 3년 넘게 손대지 않은 파일을 모아서 보여 줘요.</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="shot" tabindex="-1" data-view="junk" data-alt="파일럿의 불필요한 파일 화면. 임시 파일, 받다가 멈춘 파일, 빈 폴더, 설치가 끝난 설치 파일로 나뉘어 있다.">
+          <strong>불필요한 파일</strong>
+          <span>받다가 멈춘 파일, 임시 파일, 설치가 끝난 설치 파일, 빈 폴더를 찾아요.</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="shot" tabindex="-1" data-view="large" data-alt="파일럿의 큰 폴더 화면. 폴더와 파일이 용량이 큰 순서로 막대와 함께 나온다.">
+          <strong>큰 폴더</strong>
+          <span>용량을 많이 쓰는 폴더부터 차례로 보여 줘요. 폴더 안으로 계속 들어가 볼 수 있어요.</span>
+        </button>
+      </div>
+
+      <p class="note">파일을 바로 지우지는 않아요. 고른 파일만 휴지통으로 옮기니까, 마음이 바뀌면 휴지통에서 꺼내면 돼요. 시스템 폴더와 앱, 개발 중인 프로젝트 폴더는 검사 결과에 넣지 않아요.</p>
+    </section>
+
+    <section id="convert" class="band">
+      <div class="wrap section two">
+        <div>
+          <h2>끌다가 Shift,<br />놓으면 변환</h2>
+          <ol class="steps">
+            <li>파일을 끌기 시작해요.</li>
+            <li><kbd>Shift</kbd>를 누르면 마우스 옆에 다이얼이 떠요.</li>
+            <li>원하는 칸 위에 놓아요. 바뀐 파일은 원본 옆에 생겨요.</li>
+          </ol>
+          <p class="sub">끌기 번거로울 땐 파일을 고르고 단축키를 눌러요. Mac은 <span class="combo"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>Space</kbd></span>, Windows는 <span class="combo"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Space</kbd></span>예요.</p>
+        </div>
+        <div>
+          <dl class="kinds">
+            <div><dt>이미지</dt><dd>PNG, JPG, WebP로 바꾸기, PDF로 묶기, 크기 줄이기, 회전, 촬영 정보 지우기, 세로로 이어 붙이기, 배경 지우기(macOS 14 이상)</dd></div>
+            <div><dt>PDF</dt><dd>합치기, 페이지별로 나누기, 이미지로 바꾸기, 회전</dd></div>
+            <div><dt>영상</dt><dd>MP4로 바꾸기, 소리만 뽑기, GIF 만들기, 용량 줄이기</dd></div>
+            <div><dt>음성</dt><dd>MP3, WAV, M4A로 바꾸기, 이어 붙이기</dd></div>
+            <div><dt>문서와 압축</dt><dd>오피스 문서를 PDF로, 한글이 깨진 텍스트 고치기, ZIP 압축과 풀기</dd></div>
+          </dl>
+          <p class="fine">영상과 음성을 바꾸려면 ffmpeg가, 오피스 문서를 바꾸려면 LibreOffice가 컴퓨터에 깔려 있어야 해요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="preview" class="dark">
+      <div class="wrap section two">
+        <div>
+          <h2>Windows에서도<br />스페이스바로 미리 봐요</h2>
+          <p>탐색기에서 파일을 고르고 스페이스바를 누르면, 파일을 열지 않고도 내용이 보여요. 방향키를 누르면 옆 파일로 넘어가고, 스페이스바를 한 번 더 누르면 닫혀요.</p>
+          <p class="sub">이미지, PDF, 워드와 파워포인트 문서, CSV, 텍스트, 압축 파일 목록, 영상, 음성을 볼 수 있어요. Mac에서는 원래 쓰던 훑어보기를 그대로 쓰면 돼요.</p>
+        </div>
+        <div class="peek">
+          <img src="img/peek.webp" width="1800" height="1280" loading="lazy" alt="Windows에서 스페이스바로 연 파일럿 미리보기 창. 사진 파일 한 장이 크게 보인다." />
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap two local">
+      <h2>파일은 내 컴퓨터 밖으로<br />나가지 않아요</h2>
+      <p>정리도 변환도 미리보기도 전부 내 컴퓨터 안에서 해요. 파일을 서버에 올리지 않고, 회원 가입도 없어요. 인터넷은 새 버전이 나왔는지 확인할 때만 써요.</p>
+    </section>
+
+    <section id="download" class="band">
+      <div class="wrap section">
+        <h2>파일럿 다운로드</h2>
+        <p class="ver" hidden>최신 버전 <span data-version></span> · <span data-date></span></p>
+        <p class="soon" hidden>설치 파일은 아직 준비 중이에요.</p>
+        <div class="dl">
+          <div class="dl-item">
+            <h3>Mac</h3>
+            <p>macOS 11 이상 · Apple Silicon(M1 이후)</p>
+            <a class="btn primary" data-dl="mac" href="https://github.com/1000jeongwook-commits/filot-releases/releases/latest/download/Filot_mac_arm64.dmg">다운로드 (.dmg)</a>
+            <p class="fine">내려받은 파일을 열어 파일럿을 응용 프로그램 폴더로 옮기고 실행해요. 처음 열 때 경고가 뜨면 시스템 설정 &gt; 개인정보 보호 및 보안에서 ‘그래도 열기’를 눌러요.</p>
+          </div>
+          <div class="dl-item">
+            <h3>Windows</h3>
+            <p>Windows 10, 11 · 64비트</p>
+            <a class="btn primary" data-dl="win" href="https://github.com/1000jeongwook-commits/filot-releases/releases/latest/download/Filot_windows_x64_setup.exe">다운로드 (.exe)</a>
+            <p class="fine">설치 파일을 실행해요. ‘Windows의 PC 보호’ 창이 뜨면 ‘추가 정보’, ‘실행’을 차례로 눌러요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section wrap two">
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>휴지통으로 보낸 파일을 되돌릴 수 있나요?</summary>
+          <p>네. 파일럿은 파일을 휴지통으로 옮기기만 해요. 휴지통을 비우기 전에는 원래 자리로 되돌릴 수 있어요.</p>
+        </details>
+        <details>
+          <summary>인텔 Mac에서도 쓸 수 있나요?</summary>
+          <p>아직은 Apple Silicon(M1 이후) Mac에서만 쓸 수 있어요.</p>
+        </details>
+        <details>
+          <summary>영상이나 음성 변환이 안 돼요.</summary>
+          <p>영상과 음성은 ffmpeg로 바꿔요. Mac은 터미널에서 <code>brew install ffmpeg</code>, Windows는 <code>winget install ffmpeg</code>로 설치하고 다시 해 보세요.</p>
+        </details>
+        <details>
+          <summary>처음 실행하니 권한을 물어요.</summary>
+          <p>Mac에서는 Finder 제어와 폴더 접근 권한을 물어요. Finder에서 고른 파일을 읽고, 정리할 파일을 휴지통으로 옮길 때 필요해요.</p>
+        </details>
+        <details>
+          <summary>업데이트는 어떻게 하나요?</summary>
+          <p>새 버전이 나오면 파일럿이 미리 받아 두고, 쓰지 않을 때 다시 시작하면서 설치해요.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span class="brand"><img src="img/icon.png" width="22" height="22" alt="" /><span>파일럿</span></span>
+      <span class="copy">© 2026 파일럿</span>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>
