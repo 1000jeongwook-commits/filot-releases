@@ -68,17 +68,32 @@ code { font: 500 .88em ui-monospace, "SF Mono", Consolas, monospace; background:
 .menu a { text-decoration: none; color: var(--ink-2); padding: 6px 0; }
 .menu a:hover { color: var(--ink); }
 
-/* 첫 화면 */
-.hero { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 56px; align-items: center; padding-block: 76px 88px; }
-.lead { margin-top: 22px; font-size: 19px; color: var(--ink-2); max-width: 30em; }
-.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
-.hero .fine { margin-top: 16px; }
+/* 첫 화면: 가운데에 이름·한 줄 소개·단추 하나, 그 아래 실제 앱 창 */
+.hero { padding-block: 72px 0; text-align: center; display: grid; justify-items: center; }
+.hero-icon { width: 72px; height: 72px; margin-bottom: 26px; }
+.hero h1 { font-size: clamp(36px, 5.8vw, 62px); font-weight: 800; letter-spacing: -.03em; line-height: 1.2; }
+.lead { margin-top: 22px; font-size: 19px; color: var(--ink-2); max-width: 33em; }
+.cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 36px; }
+.btn.big { min-height: 60px; padding: 0 36px; font-size: 19px; border-radius: 14px; }
+.meta { margin-top: 16px; font-size: 14px; line-height: 1; color: var(--ink-3); display: flex; flex-wrap: wrap; justify-content: center; row-gap: 8px; }
+.meta > span:not([hidden]) ~ span { margin-left: 10px; padding-left: 10px; border-left: 1px solid #d3d6dc; }
+.hero .soon { margin-top: 12px; }
+.other { margin-top: 14px; font-size: 15px; }
+.other a { color: var(--ink-2); text-underline-offset: 3px; }
+.other a:hover { color: var(--ink); }
+a[data-dl][aria-disabled="true"]:not(.btn) { display: none; }
+/* 방문자 운영체제 것만 보여 준다. 스크립트가 꺼져 있으면 둘 다 보인다. */
+[data-os="mac"] .hero [data-dl="win"].btn, [data-os="mac"] .hero [data-for="win"],
+[data-os="win"] .hero [data-dl="mac"].btn, [data-os="win"] .hero [data-for="mac"] { display: none; }
+html:not([data-os]) .other { display: none; }
+/* 앱 창 윗부분만 보이게 잘라서 아래 구역으로 이어지게 한다 */
+.hero-peek { margin-top: 64px; width: calc(100% + 120px); padding: 0 60px; overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero-shot { margin-top: 0; aspect-ratio: 2240 / 800; border-bottom: 0; border-radius: 12px 12px 0 0; }
+.hero-shot img { width: 100%; }
+[data-os="win"] .hero-shot { border-radius: 8px 8px 0 0; }
 
-.stage {
-  border-radius: 28px; padding: 44px 24px 26px;
-  background: linear-gradient(165deg, #d6dfea 0%, #b9c7d8 55%, #a6b6cb 100%);
-  display: grid; justify-items: center; gap: 30px;
-}
+/* 다이얼 체험 */
+.stage { border-radius: 20px; padding: 28px 20px 24px; background: #dfe3ea; display: grid; justify-items: center; gap: 18px; }
 .dial-box { position: relative; width: 360px; height: 360px; display: grid; place-items: center; }
 .dial-frame { width: 240px; height: 240px; border: 0; background: transparent; transform: scale(1.5); color-scheme: light dark; }
 .dial-glass { display: none; }
@@ -88,8 +103,7 @@ code { font: 500 .88em ui-monospace, "SF Mono", Consolas, monospace; background:
   display: block; position: absolute; width: 330px; height: 330px; border-radius: 50%;
   backdrop-filter: blur(22px) saturate(1.6); box-shadow: 0 18px 44px rgba(20, 30, 50, .22);
 }
-.stage figcaption { font-size: 14px; line-height: 1.6; color: #3d4756; text-align: center; display: grid; gap: 10px; justify-items: center; }
-.keys { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.stage figcaption { font-size: 14px; line-height: 1.6; color: #3d4756; text-align: center; }
 
 /* 구역 공통 */
 .section { padding-block: 104px; }
@@ -136,6 +150,7 @@ code { font: 500 .88em ui-monospace, "SF Mono", Consolas, monospace; background:
 .kinds > div:last-child { border-bottom: 1px solid #dcdfe4; }
 .kinds dt { font-weight: 700; }
 .kinds dd { font-size: 16px; color: var(--ink-2); }
+.two + .kinds { margin-top: 64px; }
 .kinds + .fine { margin-top: 16px; }
 
 /* 미리보기 */
@@ -176,7 +191,8 @@ code { font: 500 .88em ui-monospace, "SF Mono", Consolas, monospace; background:
   body { font-size: 17px; }
   .menu { display: none; }
   .top-in { justify-content: space-between; }
-  .hero { grid-template-columns: 1fr; gap: 44px; padding-block: 48px 64px; }
+  .hero { padding-top: 48px; }
+  .hero-peek { margin-top: 48px; width: 100%; padding: 0; }
   .section { padding-block: 72px; }
   .two { grid-template-columns: 1fr; gap: 36px; }
   .head { flex-direction: column; align-items: flex-start; gap: 20px; }
@@ -185,8 +201,11 @@ code { font: 500 .88em ui-monospace, "SF Mono", Consolas, monospace; background:
 }
 @media (max-width: 520px) {
   .wrap { width: min(1080px, 100% - 36px); }
+  .hero-peek { display: none; }  /* 좁은 화면에서는 바로 아래 정리 화면이 그 역할을 한다 */
+  .cta { width: 100%; }
   .cta .btn { flex: 1 1 100%; }
-  .stage { padding: 24px 12px 22px; border-radius: 22px; gap: 14px; }
+  .hero-icon { width: 60px; height: 60px; margin-bottom: 20px; }
+  .stage { padding: 12px 12px 20px; gap: 8px; }
   .dial-box { width: 300px; height: 300px; }
   .dial-frame { transform: scale(1.22); }
   [data-os="mac"] .dial-glass { width: 268px; height: 268px; }

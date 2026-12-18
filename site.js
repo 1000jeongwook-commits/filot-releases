@@ -5,14 +5,10 @@
   const os = forced || (/Windows/.test(navigator.userAgent) ? "win" : "mac");
   root.dataset.os = os;
 
-  // 방문자 운영체제용 단추를 앞에, 파란색으로
-  document.querySelectorAll(".cta").forEach((box) => {
-    box.querySelectorAll("[data-dl]").forEach((a) => {
-      const mine = a.dataset.dl === os;
-      a.classList.toggle("primary", mine);
-      if (mine) box.prepend(a);
-    });
-  });
+  // 첫 화면 그림을 방문자 운영체제 것으로 (단추와 안내 문구는 CSS가 data-os로 고른다)
+  const heroShot = document.getElementById("hero-shot");
+  heroShot.src = `img/${os}-large.webp`;
+  heroShot.height = os === "win" ? 1504 : 1440;
   if (forced) document.querySelector(".dial-frame").src = `dial/index.html?os=${os}`;
 
   // 정리 화면: 운영체제와 보기를 바꾸면 그림을 바꾼다
